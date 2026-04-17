@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aertis Labs UK | Innovate. Build. Deliver.</title>
+  
+  <!-- Fonts Matching Stratus Suite -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0D0E10;
+      --surface: #141518;
+      --surface-hover: #1A1B1D;
+      --border: #333333;
+      --border-light: #444444;
+      --accent: #F7931A; /* Stratus Orange */
+      --accent-glow: rgba(247, 147, 26, 0.4);
+      --fg: #ffffff;
+      --text-muted: #a1a1aa;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --header-height: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2A2B2D; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3A3B3D; }
+
+    /* Layout Utilities */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+      width: 100%;
+    }
+
+    .flex { display: flex; align-items: center; }
+    .flex-col { display: flex; flex-direction: column; }
+    .center { text-align: center; align-items: center; justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-4 { gap: 16px; }
+    .gap-6 { gap: 24px; }
+    .gap-8 { gap: 32px; }
+
+    /* Typography */
+    h1, h2, h3 { font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+    h1 { font-size: 4rem; letter-spacing: -0.04em; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+    h2 { font-size: 2.5rem; margin-bottom: 24px; }
+    h3 { font-size: 1.5rem; margin-bottom: 12px; }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2.75rem; }
+      h2 { font-size: 2rem; }
+    }
+
+    p.lead { font-size: 1.25rem; color: var(--text-muted); max-width: 700px; margin: 0 auto; }
+    .text-accent { color: var(--accent); }
+    .text-gradient {
+      background: linear-gradient(135deg, #FFF 0%, #A1A1AA 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 28px;
+      height: 52px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background: #FF9F2A;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(247, 147, 26, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.1);
+      color: var(--fg);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    /* Header */
+    .sticky-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(13, 14, 16, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+    }
+
+    .header-logo { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: #FFF; text-decoration: none; display: flex; align-items: center; gap: 10px;}
+    .header-logo img { height: 36px; width: auto; border-radius: 6px; }
+    .header-logo span { color: var(--accent); }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #FFF; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding-top: var(--header-height);
+      overflow: hidden;
+    }
+
+    .hero-bg-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(247, 147, 26, 0.15) 0%, rgba(13, 14, 16, 0) 70%);
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .tagline-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(247, 147, 26, 0.1);
+      border: 1px solid rgba(247, 147, 26, 0.2);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    /* Section Geometry */
+    section { padding: 120px 0; position: relative; }
+    .divider { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0; }
+
+    /* Mission Grid */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .mission-grid { grid-template-columns: 1fr; text-align: center; gap: 40px;}
+      .mission-grid p.lead { margin-left: auto; margin-right: auto;}
+    }
+
+    .stats-tray {
+      display: flex;
+      gap: 32px;
+      margin-top: 40px;
+    }
+    
+    @media (max-width: 900px) {
+      .stats-tray { justify-content: center; }
+    }
+
+    .stat-item h4 { font-size: 2.5rem; color: var(--accent); margin-bottom: 4px; line-height: 1; }
+    .stat-item p { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Cards / Stratus Suite */
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 32px;
+      margin-top: 60px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-light);
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.8), 0 0 40px -10px rgba(247,147,26,0.15);
+      background: var(--surface-hover);
+    }
+    
+    .product-card:hover::before { opacity: 1; }
+
+    .product-icon {
+      width: 56px; height: 56px;
+      background: rgba(247, 147, 26, 0.1);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: var(--accent);
+      margin-bottom: 24px;
+      border: 1px solid rgba(247, 147, 26, 0.2);
+    }
+
+    .product-card h3 { font-size: 1.75rem; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;}
+    .product-card p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 32px; flex-grow: 1; }
+    
+    .link-arrow {
+      color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+    .product-card:hover .link-arrow { gap: 12px; color: var(--accent); }
+
+    /* Footer */
+    footer {
+      padding: 60px 0;
+      background: #000;
+      border-top: 1px solid var(--border);
+    }
+    
+    .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;}
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s;}
+    .footer-links a:hover { color: #fff;}
+
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <nav class="sticky-header" id="navbar">
+    <div class="container flex justify-between">
+      <a href="#" class="header-logo">
+        <img src="logo.jfif" alt="Aertis Labs">
+        <div>Aertis<span>Labs</span></div>
+      </a>
+      <div class="nav-links flex gap-6">
+        <a href="#mission">Our Mission</a>
+        <a href="#suite">Stratus Suite</a>
+        <a href="#contact" class="btn btn-secondary" style="height: 38px; padding: 0 20px; font-size: 0.85rem;">Contact Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero center flex-col">
+    <div class="hero-bg-glow"></div>
+    <div class="container">
+      <div class="tagline-badge">AI-First Software Engineering</div>
+      <h1 class="text-gradient" style="margin-bottom: 24px;">Innovate <span class="text-accent" style="opacity: 0.4;">|</span> Build <span class="text-accent" style="opacity: 0.4;">|</span> Deliver</h1>
+      <p class="lead" style="margin-bottom: 40px; font-size: 1.35rem;">
+        We partner with visionary companies to rapidly prototype, scale, and integrate the next generation of AI-driven digital products.
+      </p>
+      <div class="flex gap-4 center" style="flex-wrap: wrap;">
+        <a href="#suite" class="btn btn-primary">Discover Our Suite</a>
+        <a href="#mission" class="btn btn-secondary">Why Aertis Labs?</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Mission Section -->
+  <section id="mission">
+    <div class="container mission-grid">
+      <div>
+        <h2 class="text-gradient">Engineering the autonomous future.</h2>
+        <p class="lead" style="margin-left: 0; text-align: left; margin-bottom: 24px;">
+          At Aertis Labs UK, we don't just build software. We engineer intelligent systems capable of transforming entire business verticals. 
+        </p>
+        <p class="lead" style="margin-left: 0; text-align: left;">
+          Our specialized focus lies at the intersection of complex architectural design and bleeding-edge language models. We pride ourselves on taking ideas from whiteboard back-of-napkin sketches to robust, market-ready prototypes faster than anyone else.
+        </p>
+        
+        <div class="stats-tray">
+          <div class="stat-item">
+            <h4>10x</h4>
+            <p>Delivery Speed</p>
+          </div>
+          <div class="stat-item">
+            <h4>AI</h4>
+            <p>Native Core</p>
+          </div>
+        </div>
+      </div>
+      <div class="center" style="display: flex; position: relative;">
+          <!-- Abstract representation of building software -->
+          <div style="width: 100%; aspect-ratio: 1; border-radius: 24px; background: linear-gradient(145deg, #1A1B1D, #0D0E10); border: 1px solid var(--border); box-shadow: inset 0 0 80px rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+             <div style="position: absolute; width: 200%; height: 2px; background: rgba(247,147,26,0.2); transform: rotate(45deg);"></div>
+             <div style="position: absolute; width: 2px; height: 200%; background: rgba(255,255,255,0.05); transform: rotate(45deg) translateX(50px);"></div>
+             <div style="position: absolute; width: 2px; height: 200%; background: rgba(255,255,255,0.05); transform: rotate(-45deg) translateX(-50px);"></div>
+             <div style="width: 120px; height: 120px; background: var(--bg); border: 1px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; box-shadow: 0 0 40px rgba(247,147,26,0.3);">
+                <span style="font-size: 2.5rem; font-weight: 800; color: #fff;">AL</span>
+             </div>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Stratus Suite Section -->
+  <section id="suite" style="background: linear-gradient(180deg, var(--bg) 0%, #0a0b0c 100%);">
+    <div class="container">
+      <div class="center flex-col" style="margin-bottom: 60px;">
+        <div class="tagline-badge" style="background: transparent; border-color: var(--border);">Our Products</div>
+        <h2 class="text-gradient">The Stratus Suite</h2>
+        <p class="lead" style="margin-bottom: 0;">
+          Explore our internally developed frameworks paving the way for next-gen financial and AI architecture.
+        </p>
+      </div>
+
+      <div class="suite-grid">
+        <!-- StratusPay Explorer -->
+        <div class="product-card">
+          <div class="product-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h0M2 9.5h20"/></svg>
+          </div>
+          <h3>StratusPay <span style="font-size: 0.9rem; font-weight: 500; padding: 4px 10px; background: rgba(255,255,255,0.05); border-radius: 99px; color: var(--text-muted); margin-left: auto;">Live Prototype</span></h3>
+          <p>The definitive payroll infrastructure for the modern web. Complex multi-currency scaling, accurate local tax code deduction, and ultra-fast API exploration.</p>
+          <a href="../StratusPayExplorer/index.html" class="link-arrow">
+            Explore StratusPay
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- StratusPersona -->
+        <div class="product-card">
+          <div class="product-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          </div>
+          <h3>StratusPersona <span style="font-size: 0.9rem; font-weight: 500; padding: 4px 10px; background: rgba(255,255,255,0.05); border-radius: 99px; color: var(--text-muted); margin-left: auto;">Beta</span></h3>
+          <p>Define your AI Agent Personas with precision. A comprehensive dashboard to enforce consistency, roleplaying behavior, and structural prompt injection safely.</p>
+          <a href="#" class="link-arrow"> <!-- Links to the Vue SPA app -->
+            Build a Persona
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container footer-content">
+      <div>
+        <a href="#" class="header-logo" style="font-size: 1.5rem;">
+          <img src="logo.jfif" alt="Aertis Labs" style="height: 44px;">
+          <div>Aertis<span>Labs</span></div>
+        </a>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">London, United Kingdom</p>
+      </div>
+      <div class="flex gap-8 footer-links" style="flex-wrap: wrap;">
+        <div class="flex-col gap-4">
+          <span style="color: #fff; font-weight: 600;">Products</span>
+          <a href="#">StratusPayAPI</a>
+          <a href="#">StratusPersona</a>
+        </div>
+        <div class="flex-col gap-4">
+          <span style="color: #fff; font-weight: 600;">Company</span>
+          <a href="#">Careers</a>
+          <a href="#">Privacy Policy</a>
+          <a href="mailto:contact@aertislabs.co.uk">Contact</a>
+        </div>
+      </div>
+      <div style="width: 100%; border-top: 1px solid var(--border); padding-top: 24px; margin-top: 24px; text-align: center; color: var(--border-light); font-size: 0.85rem;">
+        &copy; 2026 Aertis Labs UK. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Subtle Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.style.backgroundColor = 'rgba(13, 14, 16, 0.95)';
+        nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
+      } else {
+        nav.style.backgroundColor = 'rgba(13, 14, 16, 0.85)';
+        nav.style.boxShadow = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
