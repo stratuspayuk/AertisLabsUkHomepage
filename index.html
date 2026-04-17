@@ -82,6 +82,13 @@
       -webkit-text-fill-color: transparent;
     }
 
+    .hover-orange {
+      transition: color 0.3s ease;
+    }
+    .hover-orange:hover {
+      color: var(--accent);
+    }
+
     /* Buttons */
     .btn {
       display: inline-flex;
@@ -279,13 +286,25 @@
     /* Footer */
     footer {
       padding: 60px 0;
-      background: #000;
+      background: #0a0b0c;
       border-top: 1px solid var(--border);
     }
     
     .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;}
     .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s;}
     .footer-links a:hover { color: #fff;}
+
+    /* Scroll Animations */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      will-change: opacity, visibility;
+    }
+    .fade-in-section.is-visible {
+      opacity: 1;
+      transform: none;
+    }
 
   </style>
 </head>
@@ -309,9 +328,13 @@
   <!-- Hero Section -->
   <section class="hero center flex-col">
     <div class="hero-bg-glow"></div>
-    <div class="container">
+    <div class="container fade-in-section">
       <img src="logo.jfif" alt="Aertis Labs Logo" style="height: 256px; width: auto; max-width: 100%; border-radius: 20px; border: 2px solid var(--accent); margin-bottom: 32px; box-shadow: 0 0 50px rgba(247, 147, 26, 0.4);">
-      <h1 style="color: #FFFFFF; margin-bottom: 24px;">Innovate <span class="text-accent" style="opacity: 0.4;">|</span> Build <span class="text-accent" style="opacity: 0.4;">|</span> Deliver</h1>
+      <h1 style="color: #FFFFFF; margin-bottom: 24px;">
+        <span class="hover-orange">Innovate</span> <span class="text-accent" style="opacity: 0.4;">|</span> 
+        <span class="hover-orange">Build</span> <span class="text-accent" style="opacity: 0.4;">|</span> 
+        <span class="hover-orange">Deliver</span>
+      </h1>
       <p class="lead" style="margin-bottom: 40px; font-size: 1.35rem;">
         We partner with visionary companies to rapidly prototype, scale, and integrate the next generation of AI-driven digital products.
       </p>
@@ -326,7 +349,7 @@
 
   <!-- Mission Section -->
   <section id="mission">
-    <div class="container mission-grid">
+    <div class="container mission-grid fade-in-section">
       <div>
         <h2 class="text-gradient">Engineering the autonomous future.</h2>
         <p class="lead" style="margin-left: 0; text-align: left; margin-bottom: 24px;">
@@ -358,7 +381,7 @@
 
   <!-- Stratus Suite Section -->
   <section id="suite" style="background: linear-gradient(180deg, var(--bg) 0%, #0a0b0c 100%);">
-    <div class="container">
+    <div class="container fade-in-section">
       <div class="center flex-col" style="margin-bottom: 60px;">
         <div class="tagline-badge" style="background: transparent; border-color: var(--border);">Our Products</div>
         <h2 class="text-gradient">The Stratus Suite</h2>
@@ -399,9 +422,9 @@
 
   <!-- Contact & Footer -->
   <footer id="contact" class="container center flex-col" style="padding: 80px 5%; border-top: 1px solid var(--border); margin-top: 60px;">
-    <h2 style="font-size: 2.5rem; margin-bottom: 24px;">Ready to simplify your payroll?</h2>
+    <h2 style="font-size: 2.5rem; margin-bottom: 24px;">Ready to get started?</h2>
     <p class="lead" style="margin-bottom: 32px;">
-      Get in touch to discuss how AertisLabsUK can integrate with your platform.
+      Get in touch to discuss how Aertis Labs UK can architect and accelerate your next digital product.
     </p>
     <a href="mailto:aertislabsuk@gmail.com" class="btn btn-primary" style="margin-bottom: 40px; border: none; color: white;">
       Contact Us
@@ -415,6 +438,28 @@
   </footer>
 
   <script>
+    // Intersection Observer for scroll fades
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        } else {
+          // Removes the class when scrolled out of view to let it fade out
+          entry.target.classList.remove('is-visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in-section').forEach(section => {
+      observer.observe(section);
+    });
+
     // Subtle Navbar scroll effect
     window.addEventListener('scroll', () => {
       const nav = document.getElementById('navbar');
