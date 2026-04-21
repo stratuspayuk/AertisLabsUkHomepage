@@ -306,6 +306,69 @@
       transform: none;
     }
 
+    /* Form Styles */
+    .form-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 640px;
+      width: 100%;
+      margin: 40px auto 0;
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    
+    .form-control {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(247,147,26,0.15);
+      background: rgba(255,255,255,0.06);
+    }
+    
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23a1a1aa%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 16px;
+    }
+    
+    select.form-control option {
+      background: var(--surface-hover);
+      color: #fff;
+    }
+    
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
   </style>
 </head>
 <body>
@@ -320,7 +383,7 @@
       <div class="nav-links flex gap-6">
         <a href="#mission">Our Mission</a>
         <a href="#suite">Stratus Suite</a>
-        <a href="#contact" class="btn btn-secondary" style="height: 38px; padding: 0 20px; font-size: 0.85rem;">Contact Us</a>
+        <a href="#service-request" class="btn btn-secondary" style="height: 38px; padding: 0 20px; font-size: 0.85rem;">Service Request</a>
       </div>
     </div>
   </nav>
@@ -340,6 +403,7 @@
       </p>
       <div class="flex gap-4 center" style="flex-wrap: wrap;">
         <a href="#suite" class="btn btn-primary">Discover Our Suite</a>
+        <a href="#service-request" class="btn btn-primary">Service Request</a>
         <a href="#mission" class="btn btn-secondary">Why Aertis Labs?</a>
       </div>
     </div>
@@ -356,7 +420,7 @@
           At Aertis Labs UK, we don't just build software. We engineer intelligent systems capable of transforming entire business verticals. 
         </p>
         <p class="lead" style="margin-left: 0; text-align: left;">
-          Our specialized focus lies at the intersection of complex architectural design and bleeding-edge language models. We pride ourselves on taking ideas from whiteboard back-of-napkin sketches to robust, market-ready prototypes faster than anyone else.
+          Our specialised focus lies at the intersection of complex architectural design and bleeding-edge language models. We pride ourselves on taking ideas from whiteboard back-of-napkin sketches to robust, market-ready prototypes faster than anyone else.
         </p>
         
         <div class="stats-tray">
@@ -410,7 +474,7 @@
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
           </div>
           <h3>StratusPersona <span style="font-size: 0.9rem; font-weight: 500; padding: 4px 10px; background: rgba(255,255,255,0.05); border-radius: 99px; color: var(--text-muted); margin-left: auto;">Beta</span></h3>
-          <p>Define your AI Agent Personas with precision. A comprehensive dashboard to enforce consistency, roleplaying behavior, and structural prompt injection safely.</p>
+          <p>Define your AI Agent Personas with precision. A comprehensive dashboard to enforce consistency, roleplaying behaviour, and structural prompt injection safely.</p>
           <a href="https://jolly-coast-0ab0c0e03.2.azurestaticapps.net/" class="link-arrow"> <!-- Links to the Vue SPA app -->
             Build a Persona
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -420,16 +484,63 @@
     </div>
   </section>
 
-  <!-- Contact & Footer -->
-  <footer id="contact" class="container center flex-col" style="padding: 80px 5%; border-top: 1px solid var(--border); margin-top: 60px;">
-    <h2 style="font-size: 2.5rem; margin-bottom: 24px;">Ready to get started?</h2>
-    <p class="lead" style="margin-bottom: 32px;">
-      Get in touch to discuss how Aertis Labs UK can architect and accelerate your next digital product.
-    </p>
-    <a href="mailto:aertislabsuk@gmail.com" class="btn btn-primary" style="margin-bottom: 40px; border: none; color: white;">
-      Contact Us
-    </a>
+  <!-- Service Request -->
+  <section id="service-request" style="background: linear-gradient(0deg, var(--bg) 0%, rgba(13, 14, 16, 0.4) 100%);">
+    <div class="container fade-in-section center flex-col">
+      <div class="tagline-badge" style="background: transparent; border-color: var(--border);">Service Request</div>
+      <h2 class="text-gradient" style="margin-bottom: 24px;">Transform Your Idea Into Reality</h2>
+      <p class="lead" style="margin-bottom: 0;">
+        Submit a service request and our team will get back to you to discuss how we can accelerate your next digital product.
+      </p>
 
+      <div class="form-container">
+        <form action="https://formsubmit.co/aertislabsuk@gmail.com" method="POST">
+          <!-- FormSubmit Configuration -->
+          <input type="hidden" name="_subject" value="New Service Request from Aertis Labs Website">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          
+          <div class="form-group">
+            <label for="name">Full Name <span style="color: var(--accent);">*</span></label>
+            <input type="text" id="name" name="name" class="form-control" required placeholder="Jane Doe">
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address <span style="color: var(--accent);">*</span></label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="jane@example.com">
+          </div>
+          
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" name="company" class="form-control" placeholder="Acme Corp">
+          </div>
+          
+          <div class="form-group">
+            <label for="service">Service Required <span style="color: var(--accent);">*</span></label>
+            <select id="service" name="service" class="form-control" required>
+              <option value="" disabled selected>Select a primary service area...</option>
+              <option value="AI Architecture & Consulting">AI Architecture & Consulting</option>
+              <option value="Full-Stack Web Development">Full-Stack Web Development</option>
+              <option value="Rapid MVP Prototyping">Rapid MVP Prototyping</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Project Details <span style="color: var(--accent);">*</span></label>
+            <textarea id="message" name="message" class="form-control" required placeholder="Tell us a bit about what you are trying to achieve..."></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%; border: none; color: black; font-weight: 700; font-size: 1.1rem; margin-top: 8px;">
+            Submit Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="container center flex-col" style="padding: 40px 5%; border-top: 1px solid var(--border); margin-top: 0;">
     <div class="footer-links" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; color: var(--text-muted); font-size: 0.9rem; align-items: center;">
       <span>&copy; 2026 Aertis Labs UK.</span>
       <a href="#" style="color: inherit; text-decoration: none;">Terms & Conditions</a>
